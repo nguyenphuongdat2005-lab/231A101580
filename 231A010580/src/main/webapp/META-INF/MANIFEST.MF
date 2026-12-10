@@ -1,0 +1,3 @@
+Manifest-Version: 1.0
+Created-By: 231A010580
+Build-Jdk-Spec: 21

@@ -1,0 +1,172 @@
+/*
+ * Họ và tên sinh viên: Nguyễn Phương Đạt
+ * MSSV: 231A010580
+ * Mô tả chức năng của file: Định nghĩa giao diện, bố cục, màu sắc và kiểu hiển thị cho các trang giao diện web
+ */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background-color: #f4f6f9;
+    color: #222;
+}
+
+.topbar {
+    height: 56px;
+    background-color: #141824;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+}
+
+.topbar a {
+    color: #ffb703;
+    text-decoration: none;
+    margin-left: 12px;
+}
+
+.layout {
+    display: flex;
+    min-height: calc(100vh - 56px);
+}
+
+.sidebar {
+    width: 240px;
+    background-color: #1f2537;
+    color: #fff;
+    padding: 16px 0;
+}
+
+.sidebar a {
+    display: block;
+    color: #d6dce8;
+    text-decoration: none;
+    padding: 11px 20px;
+    font-size: 14px;
+}
+
+.sidebar a:hover {
+    background-color: #2e3750;
+    color: #fff;
+}
+
+.content {
+    flex: 1;
+    padding: 24px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.card {
+    background: #fff;
+    border-radius: 8px;
+    padding: 18px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.card h3 {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.card p {
+    font-size: 22px;
+    font-weight: bold;
+    color: #141824;
+}
+
+.panel {
+    background: #fff;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.panel h2 {
+    font-size: 18px;
+    margin-bottom: 14px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+input, select, textarea, button {
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+    width: 100%;
+}
+
+button {
+    width: auto;
+    background-color: #1d4ed8;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    padding: 9px 16px;
+}
+
+button:hover {
+    background-color: #1e40af;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th, td {
+    border: 1px solid #e2e8f0;
+    padding: 9px 10px;
+    text-align: left;
+    font-size: 14px;
+}
+
+th {
+    background-color: #f1f5f9;
+}
+
+.error {
+    color: #b91c1c;
+    background: #fee2e2;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 12px;
+}
+
+.login-box {
+    width: 380px;
+    margin: 90px auto;
+    background: #fff;
+    padding: 28px;
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.login-box h2 {
+    margin-bottom: 18px;
+    text-align: center;
+}
+
+.login-box .field {
+    margin-bottom: 14px;
+}
