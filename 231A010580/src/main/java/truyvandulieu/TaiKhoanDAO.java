@@ -1,7 +1,7 @@
 /*
  * Họ và tên sinh viên: Nguyễn Phương Đạt
  * MSSV: 231A010580
- * Mô tả chức năng của file: Lớp DAO thực hiện các thao tác truy vấn và cập nhật dữ liệu bảng Tài khoản trong cơ sở dữ liệu
+ * Mô tả chức năng của file: Lớp DAO thực hiện các thao tác truy vấn và cập nhật dữ liệu bảng TaiKhoan trong cơ sở dữ liệu
  */
 package truyvandulieu;
 
@@ -13,10 +13,10 @@ import java.util.List;
 
 public class TaiKhoanDAO {
     public TaiKhoan dangNhap(String tenDangNhap, String matKhau) {
-        String sql = "SELECT * FROM tai_khoan WHERE ten_dang_nhap = ? AND mat_khau = ? AND trang_thai = 1";
+        String sql = "SELECT * FROM TaiKhoan WHERE Username = ? AND PasswordHash = ? AND TrangThaiHoatDong = 1";
         try (Connection conn = database.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setString(1, tenDangNhap);
+            ps.setString(1, tenDangNhap != null ? tenDangNhap.trim() : "");
             ps.setString(2, matKhau);
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
@@ -31,7 +31,7 @@ public class TaiKhoanDAO {
 
     public List<TaiKhoan> layTatCa() {
         List<TaiKhoan> list = new ArrayList<>();
-        String sql = "SELECT * FROM tai_khoan ORDER BY ma_tk DESC";
+        String sql = "SELECT * FROM TaiKhoan ORDER BY MaTK DESC";
         try (Connection conn = database.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
@@ -45,7 +45,7 @@ public class TaiKhoanDAO {
     }
 
     public boolean them(TaiKhoan tk) {
-        String sql = "INSERT INTO tai_khoan(ten_dang_nhap, mat_khau, ho_ten, vai_tro, trang_thai) VALUES(?,?,?,?,?)";
+        String sql = "INSERT INTO TaiKhoan(Username, PasswordHash, HoTen, VaiTro, TrangThaiHoatDong) VALUES(?,?,?,?,?)";
         try (Connection conn = database.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, tk.getTenDangNhap());
@@ -61,7 +61,7 @@ public class TaiKhoanDAO {
     }
 
     public boolean capNhat(TaiKhoan tk) {
-        String sql = "UPDATE tai_khoan SET ho_ten=?, vai_tro=?, trang_thai=? WHERE ma_tk=?";
+        String sql = "UPDATE TaiKhoan SET HoTen=?, VaiTro=?, TrangThaiHoatDong=? WHERE MaTK=?";
         try (Connection conn = database.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, tk.getHoTen());
@@ -76,7 +76,7 @@ public class TaiKhoanDAO {
     }
 
     public boolean xoa(int maTk) {
-        String sql = "DELETE FROM tai_khoan WHERE ma_tk=?";
+        String sql = "DELETE FROM TaiKhoan WHERE MaTK=?";
         try (Connection conn = database.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, maTk);
@@ -89,12 +89,12 @@ public class TaiKhoanDAO {
 
     private TaiKhoan mapRow(ResultSet rs) throws SQLException {
         return new TaiKhoan(
-            rs.getInt("ma_tk"),
-            rs.getString("ten_dang_nhap"),
-            rs.getString("mat_khau"),
-            rs.getString("ho_ten"),
-            rs.getString("vai_tro"),
-            rs.getBoolean("trang_thai")
+            rs.getInt("MaTK"),
+            rs.getString("Username"),
+            rs.getString("PasswordHash"),
+            rs.getString("HoTen"),
+            rs.getString("VaiTro"),
+            rs.getBoolean("TrangThaiHoatDong")
         );
     }
 }
